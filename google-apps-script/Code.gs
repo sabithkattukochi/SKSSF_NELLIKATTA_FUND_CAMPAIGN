@@ -78,30 +78,15 @@ function jsonResponse_(obj) {
 }
 
 /**
- * Public aggregate stats only (does not expose donor details).
+ * Health check endpoint (does not expose totals or donor details publicly).
+ * Totals and contributor records are served only via PIN-authenticated doPost("records").
  */
 function doGet() {
   try {
-    const sheet = getOrCreateSheet_();
-    const lastRow = sheet.getLastRow();
-    let totalAmount = 0;
-    let totalCount = 0;
-
-    if (lastRow > 1) {
-      const amounts = sheet.getRange(2, 5, lastRow - 1, 1).getValues();
-      for (let i = 0; i < amounts.length; i++) {
-        const val = Number(amounts[i][0]);
-        if (!isNaN(val) && val > 0) {
-          totalAmount += val;
-          totalCount++;
-        }
-      }
-    }
-
+    getOrCreateSheet_();
     return jsonResponse_({
       ok: true,
-      totalAmount: totalAmount,
-      totalCount: totalCount
+      message: "SKSSF Nellikatta Fund API active"
     });
   } catch (err) {
     return jsonResponse_({ ok: false, error: err.message });

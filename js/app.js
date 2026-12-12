@@ -90,25 +90,12 @@
       .replace(/'/g, "&#39;");
   }
 
-  async function updateStats() {
-    const records = loadRecords();
-    const localTotal = records.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-    $("totalCollectedStat").textContent = formatINR(localTotal);
-    $("totalDonorsStat").textContent = String(records.length);
-
-    const settings = loadSettings();
-    if (!settings.googleScriptUrl) return;
-    try {
-      const res = await fetch(settings.googleScriptUrl);
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.ok) {
-        $("totalCollectedStat").textContent = formatINR(Number(data.totalAmount) || 0);
-        $("totalDonorsStat").textContent = String(Number(data.totalCount) || 0);
-      }
-    } catch (_) {
-      // Keep local stats fallback when offline
-    }
+  function updateAdminStats(records) {
+    if (!state.adminUnlocked) return;
+    const list = Array.isArray(records) ? records : [];
+    const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+    $("adminTotalCollected").textContent = formatINR(total);
+    $("adminTotalDonors").textContent = String(list.length);
   }
 
   function goToStep(step) {
@@ -504,7 +491,6 @@
 
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
-      await updateStats();
       showReceipt(record);
       clearScreenshot();
       $("txnNoteInput").value = "";
@@ -597,6 +583,7 @@
     function renderRecordsTable() {
       const query = $("adminSearchInput").value.trim().toLowerCase();
       const records = getActiveRecords();
+      updateAdminStats(records);
       const filtered = records.filter(
         (r) =>
           (r.name || "").toLowerCase().includes(query) ||
@@ -666,14 +653,12 @@
                 id: rec.id
               });
               await refreshAdminRecords();
-              await updateStats();
             } catch (err) {
               alert("Could not delete from Google Sheet: " + err.message);
             }
           } else {
             const remaining = loadRecords().filter((item) => item.id !== rec.id);
             saveRecords(remaining);
-            updateStats();
             renderRecordsTable();
           }
         });
@@ -800,7 +785,6 @@
     $("clearRecordsBtn").addEventListener("click", () => {
       if (!confirm("Clear local browser records? (Note: Google Sheet rows are preserved and can be managed directly in Google Sheets.)")) return;
       saveRecords([]);
-      updateStats();
       renderRecordsTable();
     });
 
@@ -819,7 +803,7 @@
         const res = await fetch(url);
         const data = await res.json();
         if (data && data.ok) {
-          resultEl.textContent = `Connected ✓ Live Sheet has ${data.totalCount} contributions (${formatINR(data.totalAmount)}).`;
+          resultEl.textContent = "Connected ✓ Google Apps Script endpoint is active.";
           resultEl.style.color = "var(--success)";
         } else {
           throw new Error((data && data.error) || "Unexpected response");
@@ -865,7 +849,6 @@
       if (newPin) current.adminPin = newPin;
       saveSettings(current);
       if (state.currentStep === 3) renderPaymentStep();
-      await updateStats();
       await refreshAdminRecords();
       alert("Campaign & QR settings saved!");
     });
@@ -893,7 +876,6 @@
       $("receiptCampaignDate").textContent = baseConfig.campaignDate;
     }
 
-    updateStats();
     initNavLinks();
     initStep1();
     initStep2();

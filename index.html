@@ -61,24 +61,6 @@
   </header>
 
   <main class="main-container">
-    <!-- Live Stats Strip -->
-    <section class="stats-strip" aria-label="Campaign progress">
-      <div class="stat-pill">
-        <div>
-          <div class="stat-label">Total Collected</div>
-          <div class="stat-value" id="totalCollectedStat">₹0</div>
-        </div>
-        <span aria-hidden="true" style="font-size:1.35rem;">💙</span>
-      </div>
-      <div class="stat-pill">
-        <div>
-          <div class="stat-label">Contributors</div>
-          <div class="stat-value" id="totalDonorsStat">0</div>
-        </div>
-        <span aria-hidden="true" style="font-size:1.35rem;">🤝</span>
-      </div>
-    </section>
-
     <!-- Main Wizard Card -->
     <section class="card" aria-label="Fund Contribution Form">
       <nav class="stepper" aria-label="Contribution steps">
@@ -385,6 +367,24 @@
 
           <!-- Tab 1: Records -->
           <div id="adminTabRecords">
+            <!-- Admin-Only Stats Strip -->
+            <div class="stats-strip admin-stats-strip" aria-label="Admin campaign summary">
+              <div class="stat-pill">
+                <div>
+                  <div class="stat-label">Total Collected</div>
+                  <div class="stat-value" id="adminTotalCollected">₹0</div>
+                </div>
+                <span aria-hidden="true" style="font-size:1.3rem;">💙</span>
+              </div>
+              <div class="stat-pill">
+                <div>
+                  <div class="stat-label">Contributors</div>
+                  <div class="stat-value" id="adminTotalDonors">0</div>
+                </div>
+                <span aria-hidden="true" style="font-size:1.3rem;">🤝</span>
+              </div>
+            </div>
+
             <div class="alert-banner alert-info" id="adminSourceStatus" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
               <span>Source: Local Browser Storage</span>
               <button type="button" class="btn-sm btn-sm-outline" id="refreshRecordsBtn" style="display:none;">↻ Refresh Sheet</button>
