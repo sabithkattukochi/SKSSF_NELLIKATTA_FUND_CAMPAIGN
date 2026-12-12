@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="flag-ribbon" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="islamic-pattern-overlay" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-pill">
+          <!-- SKSSF Blue-White-Green Flag Icon -->
+          <span class="flag-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 24" width="34" height="22" xmlns="http://www.w3.org/2000/svg">
+              <rect width="14" height="15" fill="#0d74b8" />
+              <rect x="14" width="22" height="15" fill="#ffffff" />
+              <rect y="15" width="36" height="9" fill="#0a7a2c" />
+              <path d="M7.2 4a3.2 3.2 0 1 0 2.4 5.3A2.55 2.55 0 1 1 7.2 4z" fill="#ffffff" />
+              <polygon points="5.2,5.6 5.6,6.6 6.7,6.6 5.8,7.2 6.1,8.2 5.2,7.6 4.3,8.2 4.6,7.2 3.7,6.6 4.8,6.6" fill="#ffffff" />
+            </svg>
+          </span>
+          <span id="orgBadgeText">SKSSF NELLIKATTA</span>
+        </div>
+
+        <div class="header-actions">
+          <a href="poster.html" class="btn-header" style="text-decoration:none;" title="Create your campaign supporter poster">
+            <span>🎨</span> Poster Studio
+          </a>
+          <button type="button" class="btn-header" id="openAdminBtn" title="Organizer Dashboard & QR Setup">
+            <span>⚙</span> Organizer Panel
+          </button>
+        </div>
+      </div>
+
+      <div class="bismillah-banner" lang="ar" dir="rtl">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-flag-card">
+          <img src="assets/skssf-flag.jpg" alt="SKSSF Official Flag" class="hero-flag-img" />
+        </div>
+        <div class="hero-text-block">
+          <h1 class="hero-title" id="campaignTitle">SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം</h1>
+          <p class="hero-subtitle" id="campaignSubtitle">Samastha Kerala Sunni Students Federation &bull; Nellikatta Unit</p>
+          <div class="campaign-date-pill">
+            <span aria-hidden="true">🌙</span>
+            <span>Campaign Date: <strong id="campaignDateText">December 15 – 31</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Live Stats Strip -->
+    <section class="stats-strip" aria-label="Campaign progress">
+      <div class="stat-pill">
+        <div>
+          <div class="stat-label">Total Collected</div>
+          <div class="stat-value" id="totalCollectedStat">₹0</div>
+        </div>
+        <span aria-hidden="true" style="font-size:1.35rem;">💙</span>
+      </div>
+      <div class="stat-pill">
+        <div>
+          <div class="stat-label">Contributors</div>
+          <div class="stat-value" id="totalDonorsStat">0</div>
+        </div>
+        <span aria-hidden="true" style="font-size:1.35rem;">🤝</span>
+      </div>
+    </section>
+
+    <!-- Main Wizard Card -->
+    <section class="card" aria-label="Fund Contribution Form">
+      <nav class="stepper" aria-label="Contribution steps">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <div class="step-label">Your Details</div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <div class="step-label">Select Amount</div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <div class="step-label">Pay via QR</div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <div class="step-label">Receipt</div>
+        </div>
+      </nav>
+
+      <div class="card-body">
+        <!-- STEP 1: Name & Place -->
+        <div class="step-panel active" id="stepPanel1">
+          <h2 class="step-heading">Step 1: Contributor Details</h2>
+          <p class="step-desc">Please enter your name first, followed by your place to begin your contribution.</p>
+
+          <form id="step1Form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="donorName">
+                Full Name <span class="required-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="donorName"
+                class="form-input"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              />
+              <div class="error-text" id="donorNameError">Please enter your name.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="donorPlace">
+                Place <span class="required-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="donorPlace"
+                class="form-input"
+                placeholder="e.g., Nellikatta, Kasaragod"
+                autocomplete="address-level2"
+                required
+              />
+              <div class="error-text" id="donorPlaceError">Please enter your place.</div>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">
+                Continue to Select Amount →
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STEP 2: Amount Selection (Min 200) -->
+        <div class="step-panel" id="stepPanel2">
+          <div class="donor-chip">
+            <div>
+              Contributor: <strong id="chipName1">-</strong> &bull; <span id="chipPlace1">-</span>
+            </div>
+            <button type="button" class="btn-link-edit" data-goto="1">Edit</button>
+          </div>
+
+          <h2 class="step-heading">Step 2: Select Contribution Amount</h2>
+          <p class="step-desc">Choose a quick amount or enter a custom amount (minimum <strong>₹200</strong>). Your QR payment will lock to this exact amount.</p>
+
+          <div class="amount-grid" id="amountPresetGrid" role="group" aria-label="Preset contribution amounts">
+            <!-- Populated dynamically from config -->
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customAmountInput">
+              Custom Amount (Minimum ₹200) <span class="required-star">*</span>
+            </label>
+            <div class="custom-amount-box">
+              <span class="currency-prefix">₹</span>
+              <input
+                type="number"
+                id="customAmountInput"
+                class="form-input custom-amount-input"
+                min="200"
+                step="1"
+                inputmode="numeric"
+                placeholder="Enter amount (min ₹200)"
+              />
+            </div>
+            <div class="error-text" id="amountError">Minimum contribution amount is ₹200.</div>
+            <div class="helper-text">Preset options: ₹200, ₹300, ₹400, ₹500, ₹1000, ₹1500, ₹2000 or any custom amount ₹200 and above.</div>
+          </div>
+
+          <div class="selected-amount-banner">
+            <span>Selected Contribution</span>
+            <strong id="selectedAmountDisplay">₹500</strong>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-goto="1">← Back</button>
+            <button type="button" class="btn btn-primary" id="toStep3Btn">Proceed to QR Payment →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Dynamic QR Payment & Optional Screenshot -->
+        <div class="step-panel" id="stepPanel3">
+          <div class="donor-chip">
+            <div>
+              <strong id="chipName2">-</strong> (<span id="chipPlace2">-</span>)
+            </div>
+            <button type="button" class="btn-link-edit" data-goto="2">Change Amount</button>
+          </div>
+
+          <h2 class="step-heading">Step 3: Pay via QR Code</h2>
+          <p class="step-desc">Scan the QR code below with any UPI app (GPay, PhonePe, Paytm, BHIM) or tap the UPI button to pay the exact selected amount.</p>
+
+          <div class="qr-payment-card">
+            <div class="qr-amount-badge">
+              Amount to Pay: <span id="payAmountBadge">₹500</span>
+            </div>
+
+            <div id="qrConfigAlert" class="alert-banner alert-warning" style="display:none; text-align:left;">
+              <strong>QR / UPI not configured yet:</strong> Open <strong>Organizer Panel → Campaign &amp; QR Setup</strong> (top right) to add your UPI ID or upload your QR image.
+            </div>
+
+            <div class="qr-frame" id="qrFrame">
+              <canvas id="dynamicQrCanvas" width="220" height="220" style="display:none;"></canvas>
+              <img id="staticQrImg" alt="Campaign Payment QR Code" style="display:none;" />
+              <div id="qrPlaceholder" class="qr-placeholder" style="display:none;">
+                <strong>QR Code Ready Slot</strong><br />
+                Configure UPI ID or upload your QR image in <em>Organizer Panel</em>.
+              </div>
+            </div>
+
+            <div class="qr-mode-toggle" id="qrModeToggle" style="display:none;">
+              <button type="button" class="btn-mode-chip active" id="modeDynamicBtn">Dynamic Amount QR</button>
+              <button type="button" class="btn-mode-chip" id="modeStaticBtn">Uploaded QR Image</button>
+            </div>
+
+            <div class="upi-id-row" id="upiIdRow" style="display:none;">
+              <span>UPI ID: <strong id="upiIdText">-</strong></span>
+              <button type="button" class="btn-copy-upi" id="copyUpiBtn">Copy</button>
+            </div>
+
+            <a href="#" id="upiDeepLinkBtn" class="btn btn-upi" style="display:none;">
+              Pay <span id="upiBtnAmount">₹500</span> via UPI App ↗
+            </a>
+
+            <p class="qr-note" id="qrNoteText">
+              The payment amount is embedded in this QR code so your UPI app pre-fills the exact amount.
+            </p>
+          </div>
+
+          <!-- Optional Payment Screenshot Upload -->
+          <div class="form-group">
+            <label class="form-label" for="screenshotInput">
+              Upload Payment Screenshot <span class="optional-tag">Optional</span>
+            </label>
+            <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload payment screenshot">
+              <input type="file" id="screenshotInput" accept="image/*" />
+              <div style="font-size:1.5rem; margin-bottom:0.25rem;" aria-hidden="true">📸</div>
+              <div style="font-weight:700; color:var(--skss-blue-deep); font-size:0.92rem;">
+                Tap to select or drag &amp; drop payment screenshot
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem;">
+                PNG, JPG, WebP supported &bull; Completely optional
+              </div>
+            </div>
+
+            <div class="upload-preview" id="uploadPreview">
+              <img id="previewThumb" src="" alt="Uploaded payment screenshot preview" />
+              <div class="upload-meta">
+                <div class="upload-filename" id="previewFileName">screenshot.png</div>
+                <div class="upload-size" id="previewFileSize">0 KB</div>
+              </div>
+              <button type="button" class="btn-remove-file" id="removeScreenshotBtn">Remove</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="txnNoteInput">
+              UPI Transaction / Reference ID <span class="optional-tag">Optional</span>
+            </label>
+            <input
+              type="text"
+              id="txnNoteInput"
+              class="form-input"
+              placeholder="e.g., 12-digit UTR / Ref number (optional)"
+            />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-goto="2">← Back</button>
+            <button type="button" class="btn btn-primary" id="submitContributionBtn">
+              Confirm &amp; Submit Contribution ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Confirmation & Receipt -->
+        <div class="step-panel" id="stepPanel4">
+          <div class="receipt-box">
+            <div class="receipt-banner">
+              <div class="receipt-check" aria-hidden="true">🌙</div>
+              <h3>JazakAllahu Khairan! Contribution Recorded</h3>
+              <p id="receiptOrgSubtitle">SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം</p>
+              <p style="font-size:0.78rem; margin-top:0.2rem; opacity:0.9;">Campaign Date: <span id="receiptCampaignDate">December 15 – 31</span></p>
+            </div>
+
+            <div class="receipt-rows">
+              <div class="receipt-row">
+                <span>Receipt ID</span>
+                <strong id="recId">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Contributor Name</span>
+                <strong id="recName">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Place</span>
+                <strong id="recPlace">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Contribution Amount</span>
+                <strong class="receipt-amount-highlight" id="recAmount">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Date &amp; Time</span>
+                <strong id="recDate">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Payment Screenshot</span>
+                <strong id="recScreenshotStatus">Not attached</strong>
+              </div>
+              <div class="receipt-row" id="recTxnRow" style="display:none;">
+                <span>Reference / UTR</span>
+                <strong id="recTxn">-</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Record Status</span>
+                <strong id="recSyncStatus">Saved</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-cta-card">
+            <div class="poster-cta-badge">ഞാനും പങ്കാളിയായി • CAMPAIGN POSTER</div>
+            <h3>Create Your Supporter Poster</h3>
+            <p>Add your photo and download an HD <strong>SKSSF Nellikatta</strong> campaign poster with your name pre-filled to share on WhatsApp!</p>
+            <a href="poster.html" id="createPosterLink" class="btn btn-poster-cta">
+              🎨 Create "ഞാനും പങ്കാളിയായി" Poster →
+            </a>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="printReceiptBtn">🖨 Print / Save Receipt</button>
+            <button type="button" class="btn btn-primary" id="newContributionBtn">+ Make Another Contribution</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം &bull; December 15 – 31</div>
+    <div class="tech-partner-credit">TECH PARTNER: SABITH KATTUKOCHI</div>
+  </footer>
+
+  <!-- Organizer / Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="adminModalTitle">Organizer Panel — SKSSF NELLIKATTA</h3>
+        <button type="button" class="btn-close-modal" id="closeAdminBtn" aria-label="Close Organizer Panel">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- PIN Lock View -->
+        <div id="adminPinGate">
+          <div class="alert-banner alert-info">
+            Enter Organizer PIN to view collected funds, download CSV reports, or update the UPI ID &amp; QR code. (Default PIN: <strong>1234</strong>)
+          </div>
+          <form id="adminPinForm" style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+            <input type="password" id="adminPinInput" class="form-input" style="max-width:220px;" placeholder="Enter PIN" required />
+            <button type="submit" class="btn btn-primary" style="flex:0 1 auto;">Unlock Panel</button>
+          </form>
+          <div class="error-text" id="adminPinError">Incorrect PIN. Please try again.</div>
+        </div>
+
+        <!-- Unlocked Admin Content -->
+        <div id="adminContent" style="display:none;">
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-admin-tab="records">Contributions &amp; CSV</button>
+            <button type="button" class="admin-tab" data-admin-tab="settings">Campaign &amp; QR Setup</button>
+          </div>
+
+          <!-- Tab 1: Records -->
+          <div id="adminTabRecords">
+            <div class="alert-banner alert-info" id="adminSourceStatus" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span>Source: Local Browser Storage</span>
+              <button type="button" class="btn-sm btn-sm-outline" id="refreshRecordsBtn" style="display:none;">↻ Refresh Sheet</button>
+            </div>
+            <div class="admin-toolbar">
+              <input type="search" id="adminSearchInput" class="admin-search" placeholder="Search by name or place..." />
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn-sm btn-sm-primary" id="exportCsvBtn">⬇ Export CSV</button>
+                <button type="button" class="btn-sm btn-sm-outline" id="exportJsonBtn">Export JSON</button>
+                <button type="button" class="btn-sm btn-sm-danger" id="clearRecordsBtn">Clear All</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Place</th>
+                    <th>Amount</th>
+                    <th>Ref / UTR</th>
+                    <th>Screenshot</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRecordsBody"></tbody>
+              </table>
+            </div>
+            <div id="adminEmptyState" class="empty-state" style="display:none;">
+              No contributions recorded yet in this browser.
+            </div>
+          </div>
+
+          <!-- Tab 2: Settings & QR Setup -->
+          <div id="adminTabSettings" style="display:none;">
+            <div class="alert-banner alert-info">
+              Set your <strong>UPI ID</strong> for automatic amount-locked dynamic QR codes, and/or upload your <strong>Static QR Image</strong>. Changes apply immediately in this browser (and you can also set them permanently in <code>js/config.js</code>).
+            </div>
+            <form id="settingsForm">
+              <div class="form-group">
+                <label class="form-label" for="settingUpiId">Official UPI ID (for dynamic amount-locked QR)</label>
+                <input type="text" id="settingUpiId" class="form-input" placeholder="e.g., skssfnellikatta@okaxis" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settingPayeeName">Payee Display Name</label>
+                <input type="text" id="settingPayeeName" class="form-input" placeholder="SKSSF Nellikatta Unit" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settingStaticQrFile">Upload Your Static QR Code Image (Optional)</label>
+                <input type="file" id="settingStaticQrFile" class="form-input" accept="image/*" />
+                <div id="settingStaticQrPreviewWrap" style="margin-top:0.65rem; display:none; align-items:center; gap:0.75rem;">
+                  <img id="settingStaticQrPreview" src="" alt="Static QR preview" style="width:76px; height:76px; object-fit:contain; border:1px solid var(--border-color); border-radius:8px;" />
+                  <button type="button" class="btn-sm btn-sm-danger" id="removeStaticQrBtn">Remove Static QR</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settingGoogleScriptUrl">Google Apps Script Web App URL (Google Sheets + Drive Sync)</label>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <input type="url" id="settingGoogleScriptUrl" class="form-input" style="flex:1; min-width:220px;" placeholder="https://script.google.com/macros/s/.../exec" />
+                  <button type="button" class="btn-sm btn-sm-outline" id="testScriptBtn">Test Connection</button>
+                </div>
+                <div class="helper-text" id="scriptTestResult">See GOOGLE_SHEETS_SETUP.md for 2-minute setup steps.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settingAdminPin">Change Organizer PIN</label>
+                <input type="password" id="settingAdminPin" class="form-input" placeholder="Leave blank to keep current PIN" />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Payment screenshot preview">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Payment Screenshot</h3>
+        <button type="button" class="btn-close-modal" id="closeLightboxBtn" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="lightboxImg" src="" alt="Payment screenshot full view" style="max-width:100%; max-height:68vh; border-radius:10px; border:1px solid var(--border-color);" />
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

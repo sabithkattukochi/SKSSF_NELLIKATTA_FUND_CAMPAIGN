@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SKSSF NELLIKATTA — ഞാനും പങ്കാളിയായി Poster Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@600;700;800&family=Noto+Sans+Malayalam:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="poster/poster.css" />
+  <style>
+    .skssf-flag-ribbon {
+      height: 8px;
+      width: 100%;
+      background: linear-gradient(90deg, #0d74b8 0%, #0d74b8 36%, #ffffff 36%, #ffffff 64%, #0a7a2c 64%, #0a7a2c 100%);
+      border-bottom: 2px solid #d4a644;
+    }
+    .back-fund-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #074c82;
+      background: #e6f3fc;
+      border: 1px solid #9cc6ea;
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+    }
+    .back-fund-btn:hover {
+      background: #d5ebfb;
+    }
+    .poster-footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: #5b6e84;
+      font-size: 0.78rem;
+    }
+    .tech-partner-credit {
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #46607a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="skssf-flag-ribbon" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-title-row">
+          <h1>SKSSF NELLIKATTA UNIT</h1>
+          <span class="official-pill">OFFICIAL</span>
+        </div>
+        <p class="brand-sub">പ്രവർത്തന ഫണ്ട് സമാഹരണം • DECEMBER 15-31</p>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="back-fund-btn">← Fund Collection</a>
+        <span class="privacy-pill">
+          <span class="dot"></span>
+          100% Client-Side Privacy
+        </span>
+        <button id="btnTopShare" type="button" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          ഷെയർ (Share)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Theme Switcher Strip -->
+    <section class="theme-strip" aria-label="Choose poster design">
+      <span class="theme-strip-label">ഡിസൈൻ തിരഞ്ഞെടുക്കുക (Choose Design):</span>
+      <div class="theme-pills" role="tablist" aria-label="Poster themes">
+        <button type="button" class="theme-pill active" data-theme="emerald" role="tab" aria-selected="true">
+          Emerald Grand ✦
+        </button>
+        <button type="button" class="theme-pill" data-theme="royal" role="tab" aria-selected="false">
+          Royal Teal ☾
+        </button>
+        <button type="button" class="theme-pill" data-theme="golden" role="tab" aria-selected="false">
+          Golden Heritage ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- Hero Heading -->
+    <section class="hero">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        SKSSF നെല്ലിക്കട്ട യൂണിറ്റ് • പ്രവർത്തന ഫണ്ട് സമാഹരണം
+      </div>
+      <h2>
+        SKSSF നെല്ലിക്കട്ട യൂണിറ്റ് <span class="accent-green">പ്രവർത്തന ഫണ്ട് സമാഹരണം</span>
+        <span class="accent-gold">CAMPAIGN</span>
+      </h2>
+      <p class="hero-desc">
+        പോസ്റ്ററിലെ വട്ടത്തിൽ തൊട്ട് ഫോട്ടോ ചേർക്കാം. താഴെ പേര് നൽകി ഉടൻ HD പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യാം.
+      </p>
+    </section>
+
+    <!-- Main 2-Column Studio -->
+    <section class="studio-grid">
+      <!-- Left Column: Step Cards & Download -->
+      <div class="controls-col">
+        <!-- Step 1: Enter Name -->
+        <div class="card">
+          <div class="step-heading">
+            <span class="step-num">1</span>
+            <h3>നിങ്ങളുടെ പേര് നൽകുക (Enter Name)</h3>
+          </div>
+          <label class="field-label" for="inputSupporterName">പേര് (Your Name)</label>
+          <input id="inputSupporterName" type="text" class="text-input" maxlength="42"
+            placeholder="ഉദാ: അബ്ദുല്ല / Muhammed Ali" />
+          <p class="live-note">⚡ ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ മുകളിലെ പോസ്റ്ററിൽ പേര് പ്രത്യക്ഷപ്പെടും.</p>
+        </div>
+
+        <!-- Step 2: Photo Setup -->
+        <div class="card">
+          <div class="step-heading">
+            <span class="step-num">2</span>
+            <h3>ഫോട്ടോ ക്രമീകരണം (Photo)</h3>
+          </div>
+
+          <label id="photoDropZone" class="upload-dropzone" for="photoInput">
+            <input id="photoInput" type="file" accept="image/*" hidden />
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <strong id="photoUploadLabel">+ ഗാലറിയിൽ നിന്നോ ക്യാമറയിൽ നിന്നോ തിരഞ്ഞെടുക്കുക</strong>
+            <span>(പോസ്റ്ററിലെ വട്ടത്തിൽ നേരിട്ട് തൊട്ടും ഫോട്ടോ നൽകാം)</span>
+          </label>
+
+          <div id="photoAdjustPanel" class="adjust-panel" hidden>
+            <div class="adjust-header">
+              <span id="photoStatus" class="status-badge">Photo Loaded</span>
+              <button id="btnRemovePhoto" type="button" class="link-danger">Remove Photo</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <label for="zoomRange">Zoom</label>
+                <span id="zoomValue">100%</span>
+              </div>
+              <input id="zoomRange" type="range" min="0.5" max="3" step="0.01" value="1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <label for="rotateRange">Rotate</label>
+                <span id="rotateValue">0°</span>
+              </div>
+              <input id="rotateRange" type="range" min="-180" max="180" step="1" value="0" />
+            </div>
+            <div class="adjust-actions">
+              <button id="btnFlipH" type="button" class="btn btn-outline btn-xs">Flip Horizontal</button>
+              <button id="btnCenterPhoto" type="button" class="btn btn-outline btn-xs">Center Photo</button>
+            </div>
+            <p class="drag-tip">Tip: വട്ടത്തിനുള്ളിൽ ഡ്രാഗ് ചെയ്ത് ഫോട്ടോ ക്രമീകരിക്കാം.</p>
+          </div>
+        </div>
+
+        <!-- Primary Download & WhatsApp Share -->
+        <div class="cta-stack">
+          <button id="btnDownload" type="button" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1"
+              aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക (Download HD)</span>
+          </button>
+
+          <button id="btnWhatsappShare" type="button" class="btn btn-soft btn-lg">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>കൂട്ടുകാർക്ക് പങ്കുവെക്കുക (Share on WhatsApp)</span>
+          </button>
+        </div>
+
+        <!-- Campaign Details Card -->
+        <div class="card details-card">
+          <h3 class="details-title">✦ CAMPAIGN DETAILS:</h3>
+          <ul class="details-list">
+            <li><strong>Organization:</strong> SKSSF Nellikatta Unit</li>
+            <li><strong>Campaign:</strong> പ്രവർത്തന ഫണ്ട് സമാഹരണം</li>
+            <li><strong>Date:</strong> DECEMBER 15-31</li>
+            <li><strong>Supporter Badge:</strong> "ഞാനും പങ്കാളിയായി"</li>
+            <li><strong>Output:</strong> 1080 × 1350 px HD PNG Poster</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Poster Preview -->
+      <div class="preview-col">
+        <div class="card preview-card">
+          <div class="preview-header">
+            <div class="preview-title">
+              <span class="dot"></span>
+              <span id="previewThemeLabel">LIVE POSTER PREVIEW (EMERALD GRAND)</span>
+            </div>
+            <button id="btnTapCirclePrompt" type="button" class="circle-action-pill">
+              വട്ടത്തിൽ തൊട്ട് ഫോട്ടോ ചേർക്കാം
+            </button>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="previewCanvas" width="1080" height="1350"
+              aria-label="SKSSF Nellikatta Unit പ്രവർത്തന ഫണ്ട് സമാഹരണം campaign Preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="poster-footer">
+    <div>SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം &bull; December 15 – 31</div>
+    <div class="tech-partner-credit">TECH PARTNER: SABITH KATTUKOCHI</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="poster/skssf-flag-data.js"></script>
+  <script defer src="poster/templates.js"></script>
+  <script defer src="poster/poster-app.js"></script>
+</body>
+
+</html>
