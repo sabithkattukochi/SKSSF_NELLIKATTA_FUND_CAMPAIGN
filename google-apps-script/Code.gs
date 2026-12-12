@@ -166,6 +166,9 @@ function doPost(e) {
     );
     const utr = String(payload.utr || "").trim();
     const screenshotUrl = saveScreenshotToDrive_(payload.screenshot || "", receiptId, name);
+    if (!screenshotUrl) {
+      return jsonResponse_({ ok: false, error: "Payment screenshot is required before saving." });
+    }
 
     const sheet = getOrCreateSheet_();
     sheet.appendRow([

@@ -357,8 +357,16 @@
     });
     $("removeScreenshotBtn").addEventListener("click", clearScreenshot);
 
-    // Submit Contribution (Screenshot Required)
+    // Submit Contribution — save all details ONLY after all tasks (Name, Place, Amount >= 200, Screenshot) are complete
     $("submitContributionBtn").addEventListener("click", async () => {
+      if (!state.name || !state.place) {
+        goToStep(1);
+        return;
+      }
+      if (!Number.isFinite(state.amount) || state.amount < MIN_AMOUNT) {
+        goToStep(2);
+        return;
+      }
       if (!state.screenshotDataUrl) {
         uploadZone.classList.add("invalid");
         screenshotError.classList.add("visible");
@@ -414,20 +422,16 @@
       try {
         saveRecords(records);
       } catch (err) {
-        if (record.screenshot) {
+        if (record.screenshotUrl) {
+          // Already saved with screenshot in Google Drive; store lightweight local cache
           record.screenshot = "";
           try {
             saveRecords(records);
           } catch (_) {
-            if (!settings.googleScriptUrl) {
-              alert("Browser storage is full. Please export & clear old records in Organizer Panel.");
-              submitBtn.disabled = false;
-              submitBtn.textContent = originalLabel;
-              return;
-            }
+            // Ignore local cache full when remote Google Sheet save succeeded
           }
         } else if (!settings.googleScriptUrl) {
-          alert("Could not save contribution to browser storage.");
+          alert("Browser storage is full. Please export & clear old records in Organizer Panel before saving.");
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
           return;
