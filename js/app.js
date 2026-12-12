@@ -266,6 +266,7 @@
     const placeholder = $("qrPlaceholder");
     const configAlert = $("qrConfigAlert");
     const scanQrCta = $("scanQrCta");
+    const downloadQrBtn = $("downloadQrBtn");
     const qrNoteText = $("qrNoteText");
 
     if (!hasStatic) {
@@ -273,6 +274,7 @@
       placeholder.style.display = "block";
       configAlert.style.display = "block";
       scanQrCta.style.display = "none";
+      downloadQrBtn.style.display = "none";
       qrNoteText.textContent = "Waiting for organizer QR image in Organizer Panel.";
       return;
     }
@@ -282,7 +284,8 @@
     staticImg.src = settings.staticQrDataUrl;
     staticImg.style.display = "block";
     scanQrCta.style.display = "inline-flex";
-    qrNoteText.textContent = `Scan the QR code above and pay ${formatINR(state.amount)} using GPay, PhonePe, Paytm, or BHIM.`;
+    downloadQrBtn.style.display = "inline-flex";
+    qrNoteText.textContent = `Scan or download the QR code above and pay ${formatINR(state.amount)} using GPay, PhonePe, Paytm, or BHIM.`;
   }
 
   function compressImageToDataUrl(file, maxWidth, quality) {
@@ -310,6 +313,32 @@
   }
 
   function initStep3() {
+    $("downloadQrBtn").addEventListener("click", async () => {
+      const settings = loadSettings();
+      const src = settings.staticQrDataUrl;
+      if (!src) return;
+      const btn = $("downloadQrBtn");
+      try {
+        const res = await fetch(src);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "SKSSF_Nellikatta_Payment_QR.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        btn.textContent = "Downloaded ✓";
+        setTimeout(() => (btn.textContent = "⬇ Download QR Code"), 2000);
+      } catch (_) {
+        const a = document.createElement("a");
+        a.href = src;
+        a.download = "SKSSF_Nellikatta_Payment_QR.png";
+        a.click();
+      }
+    });
+
     // Required Screenshot Upload
     const uploadZone = $("uploadZone");
     const fileInput = $("screenshotInput");
