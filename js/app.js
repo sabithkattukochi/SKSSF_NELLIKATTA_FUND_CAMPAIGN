@@ -16,6 +16,7 @@
     currentStep: 1,
     name: "",
     place: "",
+    phone: "",
     amount: 500,
     screenshotDataUrl: null,
     screenshotName: "",
@@ -111,21 +112,22 @@
 
     if (step === 2) {
       $("chipName1").textContent = state.name;
-      $("chipPlace1").textContent = state.place;
+      $("chipPlace1").textContent = state.phone ? `${state.place} • ${state.phone}` : state.place;
     } else if (step === 3) {
       $("chipName2").textContent = state.name;
-      $("chipPlace2").textContent = state.place;
+      $("chipPlace2").textContent = state.phone ? `${state.place} • ${state.phone}` : state.place;
       renderPaymentStep();
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Step 1: Name & Place
+  // Step 1: Name, Place & Optional Phone
   function initStep1() {
     const form = $("step1Form");
     const nameInput = $("donorName");
     const placeInput = $("donorPlace");
+    const phoneInput = $("donorPhone");
 
     nameInput.addEventListener("input", () => {
       nameInput.classList.remove("invalid");
@@ -135,11 +137,16 @@
       placeInput.classList.remove("invalid");
       $("donorPlaceError").classList.remove("visible");
     });
+    phoneInput.addEventListener("input", () => {
+      phoneInput.classList.remove("invalid");
+      $("donorPhoneError").classList.remove("visible");
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = nameInput.value.trim();
       const place = placeInput.value.trim();
+      const phone = phoneInput.value.trim();
       let valid = true;
 
       if (!name) {
@@ -152,10 +159,19 @@
         $("donorPlaceError").classList.add("visible");
         valid = false;
       }
+      if (phone) {
+        const digitsOnly = phone.replace(/\D/g, "");
+        if (!/^[+\d\s()-]{7,20}$/.test(phone) || digitsOnly.length < 7 || digitsOnly.length > 15) {
+          phoneInput.classList.add("invalid");
+          $("donorPhoneError").classList.add("visible");
+          valid = false;
+        }
+      }
       if (!valid) return;
 
       state.name = name;
       state.place = place;
+      state.phone = phone;
       goToStep(2);
     });
   }
@@ -387,6 +403,7 @@
         id: `SKSSF-${yyyymmdd}-${rand}`,
         name: state.name,
         place: state.place,
+        phone: state.phone || "",
         amount: state.amount,
         utr: $("txnNoteInput").value.trim(),
         screenshot: state.screenshotDataUrl || "",
@@ -402,6 +419,7 @@
             id: record.id,
             name: record.name,
             place: record.place,
+            phone: record.phone,
             amount: record.amount,
             utr: record.utr,
             screenshot: record.screenshot,
@@ -451,6 +469,12 @@
     $("recId").textContent = record.id;
     $("recName").textContent = record.name;
     $("recPlace").textContent = record.place;
+    if (record.phone) {
+      $("recPhoneRow").style.display = "flex";
+      $("recPhone").textContent = record.phone;
+    } else {
+      $("recPhoneRow").style.display = "none";
+    }
     $("recAmount").textContent = formatINR(record.amount);
     $("recDate").textContent = new Date(record.createdAt).toLocaleString("en-IN");
     $("recScreenshotStatus").textContent = (record.screenshot || record.screenshotUrl)
@@ -502,8 +526,10 @@
     $("newContributionBtn").addEventListener("click", () => {
       $("donorName").value = "";
       $("donorPlace").value = "";
+      $("donorPhone").value = "";
       state.name = "";
       state.place = "";
+      state.phone = "";
       state.amount = 500;
       $("customAmountInput").value = "500";
       document.querySelectorAll(".amount-pill").forEach((pill) => {
@@ -565,6 +591,7 @@
         (r) =>
           (r.name || "").toLowerCase().includes(query) ||
           (r.place || "").toLowerCase().includes(query) ||
+          (r.phone || "").toLowerCase().includes(query) ||
           (r.id || "").toLowerCase().includes(query)
       );
 
@@ -588,6 +615,7 @@
           <td>${escapeHtml(dateStr)}</td>
           <td><strong>${escapeHtml(rec.name)}</strong><br><small style="color:var(--text-muted)">${escapeHtml(rec.id)}</small></td>
           <td>${escapeHtml(rec.place)}</td>
+          <td>${rec.phone ? escapeHtml(rec.phone) : "<span style='color:var(--text-muted)'>-</span>"}</td>
           <td><strong>${escapeHtml(formatINR(rec.amount))}</strong></td>
           <td>${rec.utr ? escapeHtml(rec.utr) : "<span style='color:var(--text-muted)'>-</span>"}</td>
           <td class="ss-cell"></td>
@@ -719,12 +747,13 @@
         alert("No contributions to export yet.");
         return;
       }
-      const headers = ["Receipt ID", "Name", "Place", "Amount (INR)", "Reference/UTR", "Screenshot / Drive Link", "Date Time"];
+      const headers = ["Receipt ID", "Name", "Place", "Phone", "Amount (INR)", "Reference/UTR", "Screenshot / Drive Link", "Date Time"];
       const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
       const rows = records.map((r) => [
         csvCell(r.id),
         csvCell(r.name),
         csvCell(r.place),
+        csvCell(r.phone),
         csvCell(r.amount),
         csvCell(r.utr),
         csvCell(r.screenshotUrl || (r.screenshot ? "Local Screenshot" : "No")),

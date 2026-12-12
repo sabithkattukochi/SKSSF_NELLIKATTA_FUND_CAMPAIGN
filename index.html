@@ -113,6 +113,21 @@
               <div class="error-text" id="donorPlaceError">Please enter your place.</div>
             </div>
 
+            <div class="form-group">
+              <label class="form-label" for="donorPhone">
+                Phone Number <span class="optional-tag">Optional</span>
+              </label>
+              <input
+                type="tel"
+                id="donorPhone"
+                class="form-input"
+                placeholder="e.g., 9876543210 (optional)"
+                autocomplete="tel"
+                inputmode="tel"
+              />
+              <div class="error-text" id="donorPhoneError">Please enter a valid phone number (7–15 digits) or leave it blank.</div>
+            </div>
+
             <div class="btn-row">
               <button type="submit" class="btn btn-primary">
                 Continue to Select Amount →
@@ -280,6 +295,10 @@
                 <span>Place</span>
                 <strong id="recPlace">-</strong>
               </div>
+              <div class="receipt-row" id="recPhoneRow" style="display:none;">
+                <span>Phone Number</span>
+                <strong id="recPhone">-</strong>
+              </div>
               <div class="receipt-row">
                 <span>Contribution Amount</span>
                 <strong class="receipt-amount-highlight" id="recAmount">-</strong>
@@ -394,6 +413,7 @@
                     <th>Date</th>
                     <th>Name</th>
                     <th>Place</th>
+                    <th>Phone</th>
                     <th>Amount</th>
                     <th>Ref / UTR</th>
                     <th>Screenshot</th>

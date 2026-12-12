@@ -33,10 +33,13 @@ function getOrCreateSheet_() {
       "Amount (INR)",
       "Reference / UTR",
       "Screenshot Link",
-      "Submitted ISO"
+      "Submitted ISO",
+      "Phone"
     ]);
-    sheet.getRange(1, 1, 1, 8).setFontWeight("bold").setBackground("#e8f2ff");
+    sheet.getRange(1, 1, 1, 9).setFontWeight("bold").setBackground("#e8f2ff");
     sheet.setFrozenRows(1);
+  } else if (!sheet.getRange(1, 9).getValue()) {
+    sheet.getRange(1, 9).setValue("Phone").setFontWeight("bold").setBackground("#e8f2ff");
   }
   return sheet;
 }
@@ -111,7 +114,7 @@ function doPost(e) {
       const lastRow = sheet.getLastRow();
       const records = [];
       if (lastRow > 1) {
-        const values = sheet.getRange(2, 1, lastRow - 1, 8).getValues();
+        const values = sheet.getRange(2, 1, lastRow - 1, 9).getValues();
         for (let i = values.length - 1; i >= 0; i--) {
           const row = values[i];
           records.push({
@@ -122,7 +125,8 @@ function doPost(e) {
             amount: Number(row[4] || 0),
             utr: String(row[5] || ""),
             screenshotUrl: String(row[6] || ""),
-            createdAt: String(row[7] || row[1] || "")
+            createdAt: String(row[7] || row[1] || ""),
+            phone: String(row[8] || "")
           });
         }
       }
@@ -151,6 +155,7 @@ function doPost(e) {
     // Default: "submit" new contribution
     const name = String(payload.name || "").trim();
     const place = String(payload.place || "").trim();
+    const phone = String(payload.phone || "").trim();
     const amount = Number(payload.amount);
 
     if (!name || !place || isNaN(amount) || amount < 200) {
@@ -179,7 +184,8 @@ function doPost(e) {
       amount,
       utr,
       screenshotUrl,
-      createdAt
+      createdAt,
+      phone
     ]);
 
     return jsonResponse_({
