@@ -211,22 +211,75 @@
     showToast(`Downloaded ${filename}`);
   }
 
+  function getCampaignShareUrl() {
+    if (window.location.protocol.startsWith("http")) {
+      return `${window.location.origin}${window.location.pathname.replace(/poster\.html$/i, "")}`;
+    }
+    return "https://skssf-nellikatta-fund-campaign.vercel.app/";
+  }
+
   function buildShareMessage() {
     const nameLine = state.supporterName.trim()
       ? `*${state.supporterName.trim()}* — `
       : "";
-    return `${nameLine}*SKSSF NELLIKATTA UNIT — പ്രവർത്തന ഫണ്ട് സമാഹരണം (${state.campaignDate})*.\n\nഞാനും പങ്കാളിയായി! നിങ്ങളുടെ പോസ്റ്റർ ഇവിടെ നിർമ്മിക്കൂ:`;
+    return `${nameLine}*SKSSF NELLIKATTA UNIT — പ്രവർത്തന ഫണ്ട് സമാഹരണം (${state.campaignDate})*.\n\nഞാനും പങ്കാളിയായി! നിങ്ങളുടെ പങ്കാളിത്തവും പോസ്റ്ററും ഇവിടെ നൽകൂ:\n${getCampaignShareUrl()}`;
   }
 
-  function shareOnWhatsapp() {
-    const pageUrl = window.location.protocol.startsWith("http")
-      ? `\n${window.location.href}`
-      : "";
-    const text = encodeURIComponent(buildShareMessage() + pageUrl);
-    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+  function openWhatsappFallback(message) {
+    const encoded = encodeURIComponent(message);
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encoded}`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+
+    if (isMobile) {
+      window.location.href = whatsappUrl;
+      return;
+    }
+
+    const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      window.location.href = whatsappUrl;
+    }
+  }
+
+  async function shareOnWhatsapp() {
+    const message = buildShareMessage();
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+
+    // On mobile browsers supporting Web Share with files, share the HD poster image directly to WhatsApp
+    if (isMobile && navigator.share) {
+      try {
+        const blob = renderExportBlobSync();
+        const file = new File([blob], "skssf-nellikatta-campaign.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: "SKSSF Nellikatta Unit — പ്രവർത്തന ഫണ്ട് സമാഹരണം",
+            text: message,
+            files: [file],
+          });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      openWhatsappFallback(message);
+    } catch (_) {
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(message);
+          showToast("Message copied! Paste in WhatsApp to share.");
+          return;
+        } catch (__) {}
+      }
+      downloadPoster();
+      showToast("Poster downloaded! Share it from your Gallery to WhatsApp.");
+    }
   }
 
   async function topShare() {
+    const shareUrl = getCampaignShareUrl();
     let file = null;
     try {
       const blob = renderExportBlobSync();
@@ -246,7 +299,7 @@
         await navigator.share({
           title: "SKSSF Nellikatta Unit — പ്രവർത്തന ഫണ്ട് സമാഹരണം",
           text: buildShareMessage(),
-          url: window.location.href,
+          url: shareUrl,
         });
         return;
       } catch (err) {
@@ -256,13 +309,13 @@
 
     if (navigator.clipboard && window.location.protocol.startsWith("http")) {
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(shareUrl);
         showToast("Campaign link copied to clipboard!");
         return;
       } catch (_) {}
     }
 
-    downloadPoster();
+    openWhatsappFallback(buildShareMessage());
   }
 
   function isPointInsidePhotoCircle(clientX, clientY) {

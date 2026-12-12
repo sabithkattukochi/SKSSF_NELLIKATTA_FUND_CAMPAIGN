@@ -471,6 +471,34 @@
 
   function initStep4() {
     $("printReceiptBtn").addEventListener("click", () => window.print());
+    $("shareWhatsappBtn").addEventListener("click", async () => {
+      const shareUrl = window.location.protocol.startsWith("http")
+        ? `${window.location.origin}${window.location.pathname}`
+        : "https://skssf-nellikatta-fund-campaign.vercel.app/";
+      const msg = `*SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം* (December 15 – 31)\n\nഞാനും പങ്കാളിയായി! നിങ്ങളുടെ സംഭാവനയും പോസ്റ്ററും ഇവിടെ നൽകാം:\n${shareUrl}`;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+
+      if (isMobile && navigator.share) {
+        try {
+          await navigator.share({
+            title: "SKSSF NELLIKATTA പ്രവർത്തന ഫണ്ട് സമാഹരണം",
+            text: msg,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      if (isMobile) {
+        window.location.href = whatsappUrl;
+      } else {
+        const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        if (!popup) window.location.href = whatsappUrl;
+      }
+    });
     $("newContributionBtn").addEventListener("click", () => {
       $("donorName").value = "";
       $("donorPlace").value = "";
