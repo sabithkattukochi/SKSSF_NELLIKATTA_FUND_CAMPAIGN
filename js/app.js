@@ -239,80 +239,34 @@
     });
   }
 
-  // Build UPI Deep Link with exact selected amount
-  function buildUpiUri(settings) {
-    const pa = encodeURIComponent(settings.upiId);
-    const pn = encodeURIComponent(settings.payeeName || "SKSSF Nellikatta Unit");
-    const am = Number(state.amount).toFixed(2);
-    const noteRaw = `${baseConfig.transactionNotePrefix || "SKSSF Nellikatta Fund"} - ${state.name} (${state.place})`.slice(0, 60);
-    const tn = encodeURIComponent(noteRaw);
-    return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
-  }
-
   function renderPaymentStep() {
     const settings = loadSettings();
-    const hasUpi = Boolean(settings.upiId);
     const hasStatic = Boolean(settings.staticQrDataUrl);
 
     $("payAmountBadge").textContent = formatINR(state.amount);
-    $("upiBtnAmount").textContent = formatINR(state.amount);
+    $("scanQrAmount").textContent = formatINR(state.amount);
 
-    const canvas = $("dynamicQrCanvas");
     const staticImg = $("staticQrImg");
     const placeholder = $("qrPlaceholder");
     const configAlert = $("qrConfigAlert");
-    const modeToggle = $("qrModeToggle");
-    const upiIdRow = $("upiIdRow");
-    const upiDeepLinkBtn = $("upiDeepLinkBtn");
+    const scanQrCta = $("scanQrCta");
     const qrNoteText = $("qrNoteText");
 
-    if (!hasUpi && !hasStatic) {
-      canvas.style.display = "none";
+    if (!hasStatic) {
       staticImg.style.display = "none";
       placeholder.style.display = "block";
       configAlert.style.display = "block";
-      modeToggle.style.display = "none";
-      upiIdRow.style.display = "none";
-      upiDeepLinkBtn.style.display = "none";
-      qrNoteText.textContent = "Waiting for organizer UPI ID or QR image in Organizer Panel.";
+      scanQrCta.style.display = "none";
+      qrNoteText.textContent = "Waiting for organizer QR image in Organizer Panel.";
       return;
     }
 
     configAlert.style.display = "none";
-
-    // Auto-select available mode
-    if (state.qrMode === "dynamic" && !hasUpi) state.qrMode = "static";
-    if (state.qrMode === "static" && !hasStatic) state.qrMode = "dynamic";
-
-    modeToggle.style.display = hasUpi && hasStatic ? "flex" : "none";
-    $("modeDynamicBtn").classList.toggle("active", state.qrMode === "dynamic");
-    $("modeStaticBtn").classList.toggle("active", state.qrMode === "static");
-
-    if (hasUpi) {
-      const upiUri = buildUpiUri(settings);
-      $("upiIdText").textContent = settings.upiId;
-      upiIdRow.style.display = "inline-flex";
-      upiDeepLinkBtn.href = upiUri;
-      upiDeepLinkBtn.style.display = "inline-flex";
-    } else {
-      upiIdRow.style.display = "none";
-      upiDeepLinkBtn.style.display = "none";
-    }
-
     placeholder.style.display = "none";
-
-    if (state.qrMode === "dynamic" && hasUpi) {
-      const upiUri = buildUpiUri(settings);
-      canvas.style.display = "block";
-      staticImg.style.display = "none";
-      window.SimpleQR.renderToCanvas(canvas, upiUri, { quietZone: 4 });
-      qrNoteText.textContent = `Amount ${formatINR(state.amount)} is locked inside this QR code. Scan with GPay, PhonePe, Paytm, or BHIM.`;
-    } else if (hasStatic) {
-      canvas.style.display = "none";
-      staticImg.src = settings.staticQrDataUrl;
-      staticImg.style.display = "block";
-      qrNoteText.textContent = `Scan the QR code and pay ${formatINR(state.amount)} in your UPI app.`;
-    }
+    staticImg.src = settings.staticQrDataUrl;
+    staticImg.style.display = "block";
+    scanQrCta.style.display = "inline-flex";
+    qrNoteText.textContent = `Scan the QR code above and pay ${formatINR(state.amount)} using GPay, PhonePe, Paytm, or BHIM.`;
   }
 
   function compressImageToDataUrl(file, maxWidth, quality) {
@@ -340,30 +294,11 @@
   }
 
   function initStep3() {
-    $("modeDynamicBtn").addEventListener("click", () => {
-      state.qrMode = "dynamic";
-      renderPaymentStep();
-    });
-    $("modeStaticBtn").addEventListener("click", () => {
-      state.qrMode = "static";
-      renderPaymentStep();
-    });
-
-    $("copyUpiBtn").addEventListener("click", async () => {
-      const upi = $("upiIdText").textContent;
-      try {
-        await navigator.clipboard.writeText(upi);
-        $("copyUpiBtn").textContent = "Copied!";
-        setTimeout(() => ($("copyUpiBtn").textContent = "Copy"), 1800);
-      } catch (_) {
-        alert("UPI ID: " + upi);
-      }
-    });
-
-    // Optional Screenshot Upload
+    // Required Screenshot Upload
     const uploadZone = $("uploadZone");
     const fileInput = $("screenshotInput");
     const previewWrap = $("uploadPreview");
+    const screenshotError = $("screenshotError");
 
     function clearScreenshot() {
       state.screenshotDataUrl = null;
@@ -389,6 +324,8 @@
         $("previewFileName").textContent = file.name;
         $("previewFileSize").textContent = state.screenshotSizeLabel;
         previewWrap.classList.add("visible");
+        uploadZone.classList.remove("invalid");
+        screenshotError.classList.remove("visible");
       } catch (err) {
         alert(err.message || "Unable to process screenshot image.");
       }
@@ -420,8 +357,16 @@
     });
     $("removeScreenshotBtn").addEventListener("click", clearScreenshot);
 
-    // Submit Contribution
+    // Submit Contribution (Screenshot Required)
     $("submitContributionBtn").addEventListener("click", async () => {
+      if (!state.screenshotDataUrl) {
+        uploadZone.classList.add("invalid");
+        screenshotError.classList.add("visible");
+        uploadZone.scrollIntoView({ behavior: "smooth", block: "center" });
+        uploadZone.focus();
+        return;
+      }
+
       const submitBtn = $("submitContributionBtn");
       const originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
@@ -669,7 +614,6 @@
 
     function populateSettingsForm() {
       const settings = loadSettings();
-      $("settingUpiId").value = settings.upiId;
       $("settingPayeeName").value = settings.payeeName;
       $("settingGoogleScriptUrl").value = settings.googleScriptUrl;
       $("settingAdminPin").value = "";
@@ -842,7 +786,6 @@
     $("settingsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const current = loadSettings();
-      current.upiId = $("settingUpiId").value.trim();
       current.payeeName = $("settingPayeeName").value.trim() || "SKSSF Nellikatta Unit";
       current.googleScriptUrl = $("settingGoogleScriptUrl").value.trim();
       const newPin = $("settingAdminPin").value.trim();

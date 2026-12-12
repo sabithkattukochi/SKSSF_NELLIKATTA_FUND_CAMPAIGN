@@ -769,6 +769,21 @@ body {
   color: var(--skss-white);
 }
 
+.scan-qr-cta {
+  margin: 0.9rem auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--skss-blue-deep) 0%, var(--skss-blue) 100%);
+  color: var(--skss-white);
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(7, 76, 130, 0.22);
+}
+
 .qr-note {
   margin: 0.7rem 0 0;
   font-size: 0.8rem;
@@ -791,6 +806,11 @@ body {
 .upload-zone.dragover {
   border-color: var(--skss-blue-bright);
   background: var(--skss-blue-light);
+}
+
+.upload-zone.invalid {
+  border-color: var(--danger);
+  background: var(--danger-bg);
 }
 
 .upload-zone input[type="file"] {
