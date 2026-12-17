@@ -14,7 +14,7 @@
     themeId: "emerald",
     supporterName: "",
     posterTitle: "പ്രവർത്തന ഫണ്ട് സമാഹരണം",
-    campaignDate: "DECEMBER 15-31",
+    campaignDate: "DECEMBER 15 - January 15 2027",
     badgeText: "ഞാനും പങ്കാളിയായി",
     photoImg: null,
     photo: {

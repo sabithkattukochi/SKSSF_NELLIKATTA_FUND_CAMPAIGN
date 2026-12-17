@@ -632,7 +632,7 @@
 
     // 7. Main Campaign Title (pixel-measured + gradient applied on offscreen bitmap)
     const mainTitle = (state.posterTitle || "പ്രവർത്തന ഫണ്ട് സമാഹരണം").trim();
-    const campaignDate = (state.campaignDate || "DECEMBER 15-31").trim();
+    const campaignDate = (state.campaignDate || "DECEMBER 15 - January 15 2027").trim();
 
     const titleBmp = renderTextBitmap(mainTitle, 60, 700, {
       key: `grad-${theme.id}`,
